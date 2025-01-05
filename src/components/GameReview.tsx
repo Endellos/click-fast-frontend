@@ -10,17 +10,27 @@ const GameReview: React.FC<GameResult> = ({
                                               didWin,
                                           }) => {
     return (
-        <Container maxWidth="sm" sx={{ textAlign: 'center', mt: 5 }}>
+        <Container
+            sx={{
+                height: '100vh',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: '#121212',
+                textAlign: 'center',
+            }}
+        >
             <Typography variant="h4" gutterBottom sx={{ color: 'white' }}>
                 Game Over
             </Typography>
-            <Typography variant="h6" color="textSecondary" sx={{ color: 'white' }}>
+            <Typography variant="h6" sx={{ color: 'white', marginBottom: 2 }}>
                 {didWin ? `${userName} won!` : `${userNameOpponent} won!`}
             </Typography>
-            <Typography variant="h6" color="textSecondary" sx={{ color: 'white' }}>
+            <Typography variant="h6" sx={{ color: 'white', marginBottom: 1 }}>
                 Your Clicks: {amountOfClicks}
             </Typography>
-            <Typography variant="h6" color="textSecondary" sx={{ color: 'white' }}>
+            <Typography variant="h6" sx={{ color: 'white' }}>
                 Opponent Clicks: {amountOfClicksOpponent}
             </Typography>
         </Container>
