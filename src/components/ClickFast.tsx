@@ -114,8 +114,6 @@
 
 
 
-
-
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { Button, Typography, Container } from '@mui/material';
 import WaitingForOpponentResult from "./WaitingForOpponentResult.tsx";
@@ -152,7 +150,6 @@ const ClickFastComponent: React.FC = () => {
             setTimeLeft((prev) => {
                 if (prev === 1) {
                     clearInterval(timer);
-                    setIsFinished(true);
                     return 0;
                 }
                 return prev - 1;
@@ -163,12 +160,15 @@ const ClickFastComponent: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        if (isFinished) {
+        if (timeLeft === 0 && !isFinished) {
+            setIsFinished(true);
+
+            // Trigger the game-over message
             if (sessionId && loggedInUser?.userId) {
                 sendGameOverMessage();
             }
         }
-    }, [isFinished, sendGameOverMessage, sessionId, loggedInUser?.userId]);
+    }, [timeLeft, isFinished, sendGameOverMessage, sessionId, loggedInUser?.userId]);
 
     if (isError) {
         return (
