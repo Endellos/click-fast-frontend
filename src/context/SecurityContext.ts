@@ -2,7 +2,10 @@ import { createContext } from 'react'
 
 export interface ISecurityContext {
     isAuthenticated: () => boolean
-    loggedInUser: string | undefined
+    loggedInUser: {
+        name: string;
+        userId: string;
+    } | undefined;
     login: () => void
     logout: () => void
 }
