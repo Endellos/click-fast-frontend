@@ -10,7 +10,7 @@ interface ClickFastContextProps {
 const ClickFastContext = createContext<ClickFastContextProps | undefined>(undefined);
 
 export const ClickFastProvider = ({ children }: { children: ReactNode }) => {
-    const brokerURL = "ws://localhost:8095/ws";
+    const brokerURL = "wss://localhost:8095/ws";
     const { client, isConnected } = useStompClient(brokerURL);
 
     return (
