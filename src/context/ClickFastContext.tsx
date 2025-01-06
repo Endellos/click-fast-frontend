@@ -10,8 +10,7 @@ interface ClickFastContextProps {
 const ClickFastContext = createContext<ClickFastContextProps | undefined>(undefined);
 
 export const ClickFastProvider = ({ children }: { children: ReactNode }) => {
-    const brokerURL = "wss://clickfast-web-app.azurewebsites.net/ws";
-    const { client, isConnected } = useStompClient(brokerURL);
+    const { client, isConnected } = useStompClient("wss://clickfast-web-app.azurewebsites.net/ws");
 
     return (
         <ClickFastContext.Provider value={{ client, isConnected }}>

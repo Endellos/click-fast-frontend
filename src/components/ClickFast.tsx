@@ -53,7 +53,7 @@ const ClickFastComponent: React.FC = () => {
         }
     }, [timeLeft, isFinished, sendGameOverMessage, sessionId, loggedInUser?.userId]);
 
-    if (isError) {
+    if (isError || !sessionId) {
         return (
             <Box
                 sx={{
